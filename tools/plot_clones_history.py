@@ -128,13 +128,20 @@ def plot(days: list[dict], out: Path, *, offset: int = 0, updated_at: str | None
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     curve = cumulative_line.get_path().transformed(cumulative_line.get_transform())
-    for annotation in annotations:
-        if curve.intersects_bbox(annotation.get_window_extent(renderer).padded(2), filled=False):
-            annotation.set_position((0, -8))
-            annotation.set_verticalalignment("top")
-            if annotation.get_window_extent(renderer).y0 < ax.bbox.y0 + 2:
-                annotation.set_position((0, 8))
-                annotation.set_verticalalignment("baseline")
+    placed = []
+    # Keep the newest value and move or suppress older labels when space is tight.
+    for annotation in reversed(annotations):
+        for offset, alignment in ((8, "baseline"), (-8, "top"), (19, "baseline"), (-19, "top")):
+            annotation.set_position((0, offset))
+            annotation.set_verticalalignment(alignment)
+            bounds = annotation.get_window_extent(renderer).padded(2)
+            if (bounds.y0 >= ax.bbox.y0 and bounds.y1 <= ax.bbox.y1
+                    and not curve.intersects_bbox(bounds, filled=False)
+                    and not any(bounds.overlaps(other) for other in placed)):
+                placed.append(bounds)
+                break
+        else:
+            annotation.set_visible(False)
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, facecolor="white")
     plt.close(fig)
