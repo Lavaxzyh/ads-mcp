@@ -62,10 +62,17 @@ async def run(args):
                         raise RuntimeError(status.get("error") or "Momentum did not complete")
                     break
                 await asyncio.sleep(5)
-            results = await call(session, "ads_get_results", {})
+            dataset = (status.get("result") or {}).get("dataset")
+            if not isinstance(dataset, str) or not dataset.strip():
+                raise RuntimeError(f"Momentum task {task_id} has no archived dataset path")
+            if not Path(dataset).is_file():
+                raise FileNotFoundError(f"Momentum task {task_id} dataset is missing: {dataset}")
+
+            dataset_args = {"dataset": dataset}
+            results = await call(session, "ads_get_results", dataset_args)
             print("Results:", json.dumps({k: v for k, v in results.items() if k != "preview"}), flush=True)
-            print("Plot:", await call(session, "ads_plot_sparams", {}), flush=True)
-            print("Touchstone:", await call(session, "ads_export_touchstone", {}), flush=True)
+            print("Plot:", await call(session, "ads_plot_sparams", dataset_args), flush=True)
+            print("Touchstone:", await call(session, "ads_export_touchstone", dataset_args), flush=True)
 
 
 if __name__ == "__main__":
