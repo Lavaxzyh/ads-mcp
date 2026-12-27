@@ -6,7 +6,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-[![Python 3.14 (ADS bundled)](docs/assets/python-ads.svg)](https://www.python.org/) [![MCP](https://img.shields.io/badge/Protocol-MCP_stdio-8A2BE2)](https://modelcontextprotocol.io/) [![ADS](https://img.shields.io/badge/Tested_on_Keysight_ADS_2027-red)](https://www.keysight.com/) [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE) [![Tools](https://img.shields.io/badge/Tools-49-4c1)](docs/v040-tools.md)
+<a href="https://www.python.org/"><img src="https://gist.githubusercontent.com/Lavaxzyh/ec682cff6f482626fa5348189838e66b/raw/python.png" alt="Python 3.14 (ADS bundled)" height="20"></a> [![MCP](https://img.shields.io/badge/Protocol-MCP_stdio-8A2BE2)](https://modelcontextprotocol.io/) [![ADS](https://img.shields.io/badge/Tested_on_Keysight_ADS_2027-red)](https://www.keysight.com/) [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE) [![Tools](https://img.shields.io/badge/Tools-49-4c1)](docs/v040-tools.md)
 
 > Three workflows are included: native artwork and EM/circuit cosimulation, parameterized complete-layout antenna optimization, and official vendor-model download/import. Mesh refinement and PySide6 window arrangement run through the selected ADS process. The default circuit backend remains standalone `hpeesofsim`.
 >

@@ -59,10 +59,12 @@ gh workflow run traffic-badges.yml --repo Lavaxzyh/ads-mcp --ref main
 ```
 
 Runs are serialized without cancelling an in-progress update. The chart and
-the three badge PNGs are rendered from the same collection and published
-through the Gist's Git remote. The JSON badge files remain available for
-existing consumers. The READMEs load the PNGs directly from the Gist.
-GitHub's image proxy may briefly cache an earlier image after an update.
+traffic badges are rendered from the same collection and published through
+the Gist's Git remote. The workflow uses Shields.io's `badge-maker` library
+to render its flat style for the traffic and Python badges, then publishes
+the PNGs. Loading these badges in the READMEs only requires the Gist. The
+JSON badge files remain available for existing consumers. GitHub's image
+proxy may briefly cache an earlier image after an update.
 
 For local rendering of a saved snapshot:
 

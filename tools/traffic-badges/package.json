@@ -1,0 +1,9 @@
+{
+  "name": "ads-mcp-traffic-badges",
+  "private": true,
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "badge-maker": "6.0.0",
+    "simple-icons": "16.42.0"
+  }
+}
