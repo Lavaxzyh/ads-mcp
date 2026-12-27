@@ -58,11 +58,11 @@ guard. Scheduled execution can be delayed by GitHub Actions.
 gh workflow run traffic-badges.yml --repo Lavaxzyh/ads-mcp --ref main
 ```
 
-Runs are serialized without cancelling an in-progress update. Rendering reads
-the exact state snapshot written by that collection, avoiding a second fetch
-of a potentially cached raw Gist URL. PNGs are published through the Gist's
-Git remote. GitHub's image proxy and badge service may still cache published
-assets, so the collection time on the curve helps identify stale display.
+Runs are serialized without cancelling an in-progress update. The chart and
+the three badge PNGs are rendered from the same collection and published
+through the Gist's Git remote. The JSON badge files remain available for
+existing consumers. The READMEs load the PNGs directly from the Gist.
+GitHub's image proxy may briefly cache an earlier image after an update.
 
 For local rendering of a saved snapshot:
 

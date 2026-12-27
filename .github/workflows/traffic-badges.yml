@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 15
     env:
       TRAFFIC_STATE_PATH: ${{ github.workspace }}/traffic-state.json
+      TRAFFIC_BADGES_PATH: ${{ github.workspace }}/traffic-badges.json
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -468,7 +469,7 @@ jobs:
               }
             }
 
-            // 10. Build shields.io endpoint JSON badges (organic clones only)
+            // 10. Build badge values (organic clones only)
             // Use per-day accumulated organic (avoids phantom CI subtraction)
             const organicTotalClones = state.totalOrganicClones || 0;
             const combined = state.totalDownloads + organicTotalClones;
@@ -524,10 +525,10 @@ jobs:
 
             // Render from this exact snapshot; do not re-fetch a cached raw Gist URL.
             fs.writeFileSync(process.env.TRAFFIC_STATE_PATH, JSON.stringify(state, null, 2));
-            console.log(`\nBadge URLs (after setting GIST_ID):`);
-            const gid = gistId || "<GIST_ID>";
-            console.log(`Installs: https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/${owner}/${gid}/raw/installs.json`);
-      - name: Render clones-history curve and push to the gist
+            fs.writeFileSync(process.env.TRAFFIC_BADGES_PATH, JSON.stringify({
+              clones: clonesBadge, views: viewsBadge, installs: dlsClonesBadge
+            }));
+      - name: Render traffic badges and history curve and push to the gist
         if: steps.collect.outputs.skipped != 'true'
         env:
           GIST_ID: ${{ vars.TRAFFIC_GIST_ID }}
@@ -535,12 +536,13 @@ jobs:
         run: |
           python -m pip install --quiet matplotlib
           python tools/plot_clones_history.py "$TRAFFIC_STATE_PATH" assets/clones-history.png
+          python tools/render_traffic_badges.py "$TRAFFIC_BADGES_PATH" assets
           git clone -q "https://x-access-token:${GITHUB_TOKEN}@gist.github.com/${GIST_ID}.git" gistcurve
-          cp assets/clones-history.png gistcurve/
+          cp assets/{clones-history,clones,views,installs}.png gistcurve/
           cd gistcurve
-          git add clones-history.png
+          git add clones-history.png clones.png views.png installs.png
           if ! git diff --cached --quiet; then
-            git -c user.name="ghtraf" -c user.email="ghtraf@users.noreply.github.com" commit -q -m "update clones history curve"
+            git -c user.name="ghtraf" -c user.email="ghtraf@users.noreply.github.com" commit -q -m "Update traffic badges and history curve"
           fi
           git push -q origin HEAD
 

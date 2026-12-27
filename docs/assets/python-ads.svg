@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="165" height="20" viewBox="0 0 165 20" role="img" aria-label="Python 3.14 (ADS bundled)">
+  <title>Python 3.14 (ADS bundled)</title>
+  <rect width="165" height="20" rx="3" fill="#3776ab"/>
+  <path d="M3 0h41v20H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="#555"/>
+  <g fill="#fff" font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" text-anchor="middle">
+    <text x="22" y="14">Python</text>
+    <text x="104.5" y="14">3.14 (ADS bundled)</text>
+  </g>
+</svg>
