@@ -1,12 +1,12 @@
 # ads-mcp
 
-<img src="https://gist.githubusercontent.com/Lavaxzyh/ec682cff6f482626fa5348189838e66b/raw/clones.png" alt="Clones" height="20"> <img src="https://gist.githubusercontent.com/Lavaxzyh/ec682cff6f482626fa5348189838e66b/raw/views.png" alt="Views" height="20"> <img src="https://gist.githubusercontent.com/Lavaxzyh/ec682cff6f482626fa5348189838e66b/raw/installs.png" alt="Installs" height="20">
+![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2FLavaxzyh%2Fec682cff6f482626fa5348189838e66b%2Fraw%2Fclones.json%3Frefresh%3D20261113T145631Z) ![Views](https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2FLavaxzyh%2Fec682cff6f482626fa5348189838e66b%2Fraw%2Fviews.json%3Frefresh%3D20261113T145631Z) ![Installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2FLavaxzyh%2Fec682cff6f482626fa5348189838e66b%2Fraw%2Finstalls.json%3Frefresh%3D20261113T145631Z)
 
 **ads-mcp v0.4.0** 提供 49 个 Keysight ADS MCP 工具，核心流程是 **原理图 → 原生 Layout → Momentum → 原生 emModel → 电路联合仿真**。
 
 [English](README.md) · 简体中文
 
-<a href="https://www.python.org/"><img src="https://gist.githubusercontent.com/Lavaxzyh/ec682cff6f482626fa5348189838e66b/raw/python.png" alt="Python 3.14 (ADS bundled)" height="20"></a> [![MCP](https://img.shields.io/badge/Protocol-MCP_stdio-8A2BE2)](https://modelcontextprotocol.io/) [![ADS](https://img.shields.io/badge/Tested_on_Keysight_ADS_2027-red)](https://www.keysight.com/) [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE) [![Tools](https://img.shields.io/badge/%E5%B7%A5%E5%85%B7%E6%95%B0-49-4c1)](docs/v040-tools.md)
+[![Python](https://img.shields.io/badge/Python-3.14_(ADS%E8%87%AA%E5%B8%A6)-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![MCP](https://img.shields.io/badge/Protocol-MCP_stdio-8A2BE2)](https://modelcontextprotocol.io/) [![ADS](https://img.shields.io/badge/Tested_on_Keysight_ADS_2027-red)](https://www.keysight.com/) [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE) [![Tools](https://img.shields.io/badge/%E5%B7%A5%E5%85%B7%E6%95%B0-49-4c1)](docs/v040-tools.md)
 
 > 本版包含原生 artwork 与 EM/电路联合仿真、完整金属区域的参数化天线优化、官方厂商模型下载/导入三条主线。另提供网格加密配置和在指定 ADS 进程中执行的 PySide6 窗口管理。电路仿真默认仍使用独立 `hpeesofsim` 后端。
 >

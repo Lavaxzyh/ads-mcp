@@ -62,9 +62,9 @@ Runs are serialized without cancelling an in-progress update. The chart and
 traffic badges are rendered from the same collection and published through
 the Gist's Git remote. The workflow uses Shields.io's `badge-maker` library
 to render its flat style for the traffic and Python badges, then publishes
-the PNGs. Loading these badges in the READMEs only requires the Gist. The
-JSON badge files remain available for existing consumers. GitHub's image
-proxy may briefly cache an earlier image after an update.
+the PNGs as a fallback. The READMEs use the native Shields.io badges.
+The traffic badges read the same JSON files from the Gist. Shields.io
+and GitHub's image proxy may briefly cache an earlier image after an update.
 
 For local rendering of a saved snapshot:
 

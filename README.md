@@ -1,12 +1,12 @@
 # ads-mcp
 
-<img src="https://gist.githubusercontent.com/Lavaxzyh/ec682cff6f482626fa5348189838e66b/raw/clones.png" alt="Clones" height="20"> <img src="https://gist.githubusercontent.com/Lavaxzyh/ec682cff6f482626fa5348189838e66b/raw/views.png" alt="Views" height="20"> <img src="https://gist.githubusercontent.com/Lavaxzyh/ec682cff6f482626fa5348189838e66b/raw/installs.png" alt="Installs" height="20">
+![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2FLavaxzyh%2Fec682cff6f482626fa5348189838e66b%2Fraw%2Fclones.json%3Frefresh%3D20261113T145631Z) ![Views](https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2FLavaxzyh%2Fec682cff6f482626fa5348189838e66b%2Fraw%2Fviews.json%3Frefresh%3D20261113T145631Z) ![Installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2FLavaxzyh%2Fec682cff6f482626fa5348189838e66b%2Fraw%2Finstalls.json%3Frefresh%3D20261113T145631Z)
 
 **ads-mcp v0.4.0** provides 49 MCP tools for Keysight ADS. The core workflow is **schematic → native Layout → Momentum → native emModel → circuit cosimulation**.
 
 English · [简体中文](README.zh-CN.md)
 
-<a href="https://www.python.org/"><img src="https://gist.githubusercontent.com/Lavaxzyh/ec682cff6f482626fa5348189838e66b/raw/python.png" alt="Python 3.14 (ADS bundled)" height="20"></a> [![MCP](https://img.shields.io/badge/Protocol-MCP_stdio-8A2BE2)](https://modelcontextprotocol.io/) [![ADS](https://img.shields.io/badge/Tested_on_Keysight_ADS_2027-red)](https://www.keysight.com/) [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE) [![Tools](https://img.shields.io/badge/Tools-49-4c1)](docs/v040-tools.md)
+[![Python](https://img.shields.io/badge/Python-3.14_(ADS--bundled)-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![MCP](https://img.shields.io/badge/Protocol-MCP_stdio-8A2BE2)](https://modelcontextprotocol.io/) [![ADS](https://img.shields.io/badge/Tested_on_Keysight_ADS_2027-red)](https://www.keysight.com/) [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE) [![Tools](https://img.shields.io/badge/Tools-49-4c1)](docs/v040-tools.md)
 
 > Three workflows are included: native artwork and EM/circuit cosimulation, parameterized complete-layout antenna optimization, and official vendor-model download/import. Mesh refinement and PySide6 window arrangement run through the selected ADS process. The default circuit backend remains standalone `hpeesofsim`.
 >
